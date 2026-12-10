@@ -1,0 +1,4 @@
+transfer_direction,MAE_mgL,RMSE_mgL,Bias_mgL
+Train Point 1 -> Predict Point 2 (clamped V),0.23857142857142852,0.27918759694104295,-0.19742857142857134
+Train Point 1 -> Predict Point 2 (linear extrap V),5.904653968253969,7.179835015119034,5.904653968253969
+"Train Point 2 -> Predict Point 1 (interp V in [0, V_P2])",1.4401258069855984,1.4586620314978518,-1.4401258069855984

@@ -1,8 +1,10 @@
-# Aquarium Digital Twin: Reduced-Order Model (ROM)
+# Aquarium Digital Twin: Open-Source Online Surrogate Framework (PODI-RBF + Static DO ROM)
 
-This repository contains a PyQt5 desktop application for exploring an aquarium digital twin. It reconstructs temperature and velocity fields from ANSYS simulation snapshots and estimates dissolved oxygen (DO) from the supplied DO data grid.
+This repository contains the open-source Python online Digital Twin (Digital Shadow) desktop interface (`Digital Twin Acq4.py`), full surrogate diagnostic/validation scripts (`surrogate_analysis_2_4.py`), and automated headless verification tests (`test_digital_twin.py`).
 
-**A sensor is not required to run or test the ROM.** The application starts with default inputs and includes a slider-based test mode. A physical serial sensor is optional.
+> **Scope note (offline vs. online):** Offline Full-Order Model (FOM) CFD snapshots (`export1.csv`–`export42.csv`, `test1.csv`–`test4.csv`) were generated using proprietary **ANSYS Fluent 2022R1**. The entire online reduced-order surrogate, 3D PyVista visualization, virtual probe, and threshold-alert interface is **open-source Python** under the MIT [LICENSE](./LICENSE).
+
+**A physical sensor is not required to run or test the ROM.** The application starts with default inputs and includes a slider-based test mode and a 1-click loader for `Do_Validation_DataSet.csv`. A physical Arduino serial sensor is optional.
 
 ## What a reviewer needs
 
@@ -43,9 +45,23 @@ Run the final command from the project directory so the application can find the
 3. Click **TEST** to show the test sliders. Set temperature to **25 °C** and flow to **2.5 L/min** (both are within the simulation training range), then move a slider. The reconstructed fields and probe values update automatically. The pH slider changes the displayed pH input; pH is not an input to the ROM field reconstruction.
 4. Click **STOP TEST** to hide the sliders. The most recent test values remain active.
 
-The temperature and flow snapshots span 24–30 °C and 0–5 L/min. The sliders extend beyond those ranges, but use inputs within the snapshot ranges when demonstrating interpolation. The DO estimate additionally depends on the local velocity/temperature prediction and the values in `DOexp.csv`.
+The offline CFD training snapshots span 24–30 °C and 0–5 L/min (with 0–1 L/min serving as a boundary buffer). During online operation, Algorithm 2 clips surrogate inputs strictly to the validated operating window (**24–30 °C** and **2–5 L/min**), retains raw unclipped telemetry for threshold alarms (Algorithm 3), flags out-of-domain or stale/disconnected states on the dashboard banner, and bounds DO estimates via domain-clamped monotone 2D PCHIP within $[0, \text{DO}_{\text{sat}}(T)]$.
 
-The dashboard's test mode is an interactive demonstration, not an automated test suite or experimental validation. The validation window can generate points for analysis, but generated points are not experimental observations. Enter real experimental DO values in the **Exp DO (Input)** column before calculating errors; its default values are zero and do not provide meaningful validation metrics.
+The dashboard's test mode is an interactive demonstration, not an experimental validation. In the **DO Validation Module**, click **Load CSV/Excel** to load the 20 independent laboratory measurements in `Do_Validation_DataSet.csv` and reproduce the reported validation metrics directly.
+
+## Reproducing Manuscript Diagnostics & Automated Tests
+
+Run the complete Section 2.4 / 3.3 / 3.4 / 3.5 verification suite (generates all CSV tables, `summary_2_4.json`, and 300-DPI figures in `results_2_4/`):
+
+```powershell
+python surrogate_analysis_2_4.py
+```
+
+Run the automated headless verification test suite (checks Algorithm 2 clamping, Algorithm 3 alarms, stale-data/disconnect handling, bounded DO extrapolation safety, and 20-point validation agreement):
+
+```powershell
+python test_digital_twin.py
+```
 
 ## Optional serial sensor
 
@@ -61,4 +77,4 @@ The serial connection is optional and uses 9600 baud. The app attempts to detect
 
 For a reviewer-facing demonstration, provide the required simulation exports and meshes along with access to the source repository, then follow the sensor-free steps above. Do not present test-mode results as experimental evidence. See [JOURNAL_SUBMISSION.md](./JOURNAL_SUBMISSION.md) for the manuscript, software citation, data availability, and publication checklist.
 
-This repository currently has no software license or automated test suite. Confirm permission to redistribute the simulation data and meshes, and add an approved license before describing the software as open source.
+This repository is released under the MIT [LICENSE](./LICENSE). Offline CFD snapshot generation requires ANSYS Fluent; all online Python surrogate, validation, and visualization code is open source.
