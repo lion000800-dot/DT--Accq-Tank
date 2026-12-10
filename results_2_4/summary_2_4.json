@@ -1,5 +1,5 @@
 {
-  "runtime_seconds": 19.06,
+  "runtime_seconds": 19.13,
   "svd_summary": {
     "r_T_recommended": 8,
     "r_U_recommended": 5,
@@ -76,7 +76,7 @@
       "method": "POD-RBF (Scaled MQ)",
       "online_ram_MB": 15.371131896972656,
       "compression_ratio_vs_FOM": 7.302368313293377,
-      "mean_inference_ms": 2.6615649927407503,
+      "mean_inference_ms": 3.2494799233973026,
       "test1_0p5_T_RMSE_C": 0.06529515179860322,
       "test2_4_mean_T_RMSE_C": 0.02368136468774643,
       "all4_mean_T_RMSE_C": 0.03408481146546063,
@@ -88,7 +88,7 @@
       "method": "POD + Bicubic Grid",
       "online_ram_MB": 15.371131896972656,
       "compression_ratio_vs_FOM": 7.302368313293377,
-      "mean_inference_ms": 3.0067649902775884,
+      "mean_inference_ms": 4.198700003325939,
       "test1_0p5_T_RMSE_C": 0.01941074549341269,
       "test2_4_mean_T_RMSE_C": 0.017968513111422443,
       "all4_mean_T_RMSE_C": 0.018329071206920004,
@@ -100,7 +100,7 @@
       "method": "POD + Bilinear Grid",
       "online_ram_MB": 15.371131896972656,
       "compression_ratio_vs_FOM": 7.302368313293377,
-      "mean_inference_ms": 4.043309995904565,
+      "mean_inference_ms": 4.30547003634274,
       "test1_0p5_T_RMSE_C": 0.0247200455243777,
       "test2_4_mean_T_RMSE_C": 0.017824189885452563,
       "all4_mean_T_RMSE_C": 0.019548153795183848,
@@ -112,7 +112,7 @@
       "method": "Direct Full-Mesh Bilinear",
       "online_ram_MB": 112.24566650390625,
       "compression_ratio_vs_FOM": 1.0,
-      "mean_inference_ms": 6.019049999304116,
+      "mean_inference_ms": 6.030739983543754,
       "test1_0p5_T_RMSE_C": 0.024746776883690612,
       "test2_4_mean_T_RMSE_C": 0.01781168875626364,
       "all4_mean_T_RMSE_C": 0.019545460788120382,
@@ -124,7 +124,7 @@
       "method": "Direct Full-Mesh Quad. Reg.",
       "online_ram_MB": 16.03509521484375,
       "compression_ratio_vs_FOM": 7.0,
-      "mean_inference_ms": 2.2288500098511577,
+      "mean_inference_ms": 5.047499970532954,
       "test1_0p5_T_RMSE_C": 0.02965638835569595,
       "test2_4_mean_T_RMSE_C": 0.09026770244266835,
       "all4_mean_T_RMSE_C": 0.07511487392092525,
@@ -450,43 +450,43 @@
   },
   "computational_timings": {
     "n_repeats": 30,
-    "offline_snapshot_csv_loading_s": 5.274,
-    "offline_kdtree_and_stl_init_s": 0.116,
+    "offline_snapshot_csv_loading_s": 5.015,
+    "offline_kdtree_and_stl_init_s": 0.106,
     "online_telemetry_interval_ms": 500.0,
     "pod_rbf_full_3d_field_87573_nodes": {
-      "mean_ms": 4.930916676918666,
-      "sd_ms": 1.0845220867622467,
-      "median_ms": 4.891199991106987,
-      "p95_ms": 6.986599997617303,
-      "max_ms": 7.303799968212843
+      "mean_ms": 5.1221199954549474,
+      "sd_ms": 1.358862897241472,
+      "median_ms": 4.761450225487351,
+      "p95_ms": 7.857084786519408,
+      "max_ms": 8.239000104367733
     },
     "do_M1_bounded_pchip_full_3d_field": {
-      "mean_ms": 52.224860029915966,
-      "sd_ms": 7.234463058122122,
-      "median_ms": 50.31884997151792,
-      "p95_ms": 58.34177993237972,
-      "max_ms": 84.98190017417073
+      "mean_ms": 57.77948332640032,
+      "sd_ms": 12.76386313398232,
+      "median_ms": 53.053399780765176,
+      "p95_ms": 85.54088030941784,
+      "max_ms": 100.92669958248734
     },
     "do_M2_supply_aware_full_3d_field": {
-      "mean_ms": 103.62406331114471,
-      "sd_ms": 5.6758766514378545,
-      "median_ms": 103.83369983173907,
-      "p95_ms": 113.69183498900382,
-      "max_ms": 117.03730002045631
+      "mean_ms": 116.31878999372323,
+      "sd_ms": 18.85247764668943,
+      "median_ms": 111.33420001715422,
+      "p95_ms": 154.29358494002366,
+      "max_ms": 173.03419997915626
     },
     "do_M1_single_probe_query": {
-      "mean_ms": 0.31765333066384,
-      "sd_ms": 0.11518658003808203,
-      "median_ms": 0.2872999757528305,
-      "p95_ms": 0.5695600062608716,
-      "max_ms": 0.7667997851967812
+      "mean_ms": 0.3873400390148163,
+      "sd_ms": 0.13663768188309466,
+      "median_ms": 0.332200201228261,
+      "p95_ms": 0.6643550004810094,
+      "max_ms": 0.7373001426458359
     },
     "end_to_end_online_compute_full_3d_field": {
-      "mean_ms": 57.15577670683464,
-      "sd_ms": 7.515568106484205,
-      "median_ms": 55.42135005816817,
-      "p95_ms": 64.97244501952082,
-      "max_ms": 90.11120023205876
+      "mean_ms": 62.90160332185527,
+      "sd_ms": 13.770374102737616,
+      "median_ms": 57.956699980422854,
+      "p95_ms": 93.02755505777895,
+      "max_ms": 109.16569968685508
     }
   }
 }
