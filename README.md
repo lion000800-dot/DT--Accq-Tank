@@ -16,7 +16,7 @@ The application reads files by relative path from its current working directory.
 | --- | --- |
 | `exportgeometry.csv` | ANSYS geometry export. It must contain `Node Number`, `X [ m ]`, `Y [ m ]`, and `Z [ m ]` columns. |
 | `export1.csv` through `export42.csv` | Forty-two ANSYS snapshots. Each must contain `Node Number`, `Temperature [ C ]`, `Velocity u [ m s^-1 ]`, `Velocity v [ m s^-1 ]`, and `Velocity w [ m s^-1 ]`. Node numbers must match the geometry export. |
-| `DOexp.csv` | Read without treating any row as a column header. The velocity axis is read from row 2, starting at column 3; the temperature axis is read from column 2, starting at row 3; grid values start at row 3, column 3. The axes and grid values must be numeric, ordered, and dimensionally consistent. Cubic interpolation requires at least four values on each axis. |
+| `DOexp.csv` | Read without treating any row as a column header. The velocity axis is read from row 2, starting at column 3; the temperature axis is read from column 2, starting at row 3; grid values start at row 3, column 3. The axes and grid values must be numeric, ordered, and dimensionally consistent. |
 | `inlet.stl`, `outlet.stl`, `wall.stl`, `symmetry.stl`, `wall top.stl` | STL boundary meshes used to display the reconstructed fields. |
 
 The application also looks for `icon_flow.png`, `icon_temp.png`, `icon_ph.png`, `icon_do.png`, `icon_warning.png`, and `SIITec logo.png` for the dashboard artwork. These are visual assets rather than ROM input data.
@@ -73,8 +73,6 @@ The app can read one comma-separated line containing numeric temperature, flow, 
 
 The serial connection is optional and uses 9600 baud. The app attempts to detect a serial device when the connection button is used. In test mode, clicking **TEST** disconnects an active serial connection.
 
-## Reproduction and publication
-
-For a reviewer-facing demonstration, provide the required simulation exports and meshes along with access to the source repository, then follow the sensor-free steps above. Do not present test-mode results as experimental evidence. See [JOURNAL_SUBMISSION.md](./JOURNAL_SUBMISSION.md) for the manuscript, software citation, data availability, and publication checklist.
+## License
 
 This repository is released under the MIT [LICENSE](./LICENSE). Offline CFD snapshot generation requires ANSYS Fluent; all online Python surrogate, validation, and visualization code is open source.

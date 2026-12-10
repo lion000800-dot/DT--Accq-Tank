@@ -36,6 +36,19 @@ from itertools import product
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+plt.rcParams.update({
+    "font.family": "serif",
+    "font.serif": ["Times New Roman"],
+    "mathtext.fontset": "stix",
+    "axes.unicode_minus": False,
+    "axes.titlesize": 11.5,
+    "axes.labelsize": 10.5,
+    "xtick.labelsize": 9.5,
+    "ytick.labelsize": 9.5,
+    "legend.fontsize": 8.8,
+    "figure.titlesize": 13.0,
+})
 import numpy as np
 import pandas as pd
 from scipy.interpolate import PchipInterpolator, Rbf, RegularGridInterpolator
@@ -228,54 +241,54 @@ def analyze_svd_spectrum(S_T, S_U, out_dir):
 
     rank_U_exact = int(np.sum(sU > 1e-10 * sU[0]))
 
-    # Publication-ready 2x2 POD figure (clean direct POD, plain-English titles & legends)
-    fig, axs = plt.subplots(2, 2, figsize=(12.2, 8.6), dpi=300)
+    # Publication-ready 2x2 POD figure (Times New Roman, compact labels)
+    fig, axs = plt.subplots(2, 2, figsize=(11.4, 8.2), dpi=300)
 
     # (a) Temperature singular values
-    axs[0, 0].semilogy(modes[:20], np.maximum(sT[:20], 1e-16), "o-", color="#C0392B", linewidth=1.8, markersize=5.5, label="Temperature singular values")
-    axs[0, 0].axvline(8, color="#2C3E50", linestyle="--", linewidth=1.5, label="Retained modes ($r_T = 8$)")
-    axs[0, 0].set_title("(a) Temperature POD Singular Values", fontsize=11.5, fontweight="bold")
-    axs[0, 0].set_xlabel("POD Mode Index", fontsize=10)
-    axs[0, 0].set_ylabel("Singular Value $\\sigma_r$", fontsize=10)
+    axs[0, 0].semilogy(modes[:20], np.maximum(sT[:20], 1e-16), "o-", color="#C0392B", linewidth=1.8, markersize=5.0, label="Singular values")
+    axs[0, 0].axvline(8, color="#2C3E50", linestyle="--", linewidth=1.5, label="Retained ($r_T = 8$)")
+    axs[0, 0].set_title("(a) Temperature Singular Values", fontweight="bold")
+    axs[0, 0].set_xlabel("Mode Index")
+    axs[0, 0].set_ylabel("Singular Value, $\\sigma_r$")
     axs[0, 0].set_xticks(range(2, 21, 2))
     axs[0, 0].grid(True, which="both", alpha=0.25)
-    axs[0, 0].legend(fontsize=9, frameon=True)
+    axs[0, 0].legend(frameon=True)
 
     # (b) Velocity singular values
-    axs[0, 1].semilogy(modes[:20], np.maximum(sU[:20], 1e-16), "o-", color="#1F618D", linewidth=1.8, markersize=5.5, label="Velocity singular values")
+    axs[0, 1].semilogy(modes[:20], np.maximum(sU[:20], 1e-16), "o-", color="#1F618D", linewidth=1.8, markersize=5.0, label="Singular values")
     axs[0, 1].axvline(rank_U_exact, color="#1F618D", linestyle="--", linewidth=1.5, label=f"Exact rank ($r_U = {rank_U_exact}$)")
-    axs[0, 1].axvline(8, color="#E67E22", linestyle=":", linewidth=1.5, label="Original truncation ($r = 8$, 3 zero modes)")
-    axs[0, 1].set_title("(b) Velocity POD Singular Values", fontsize=11.5, fontweight="bold")
-    axs[0, 1].set_xlabel("POD Mode Index", fontsize=10)
-    axs[0, 1].set_ylabel("Singular Value $\\sigma_r$", fontsize=10)
+    axs[0, 1].axvline(8, color="#E67E22", linestyle=":", linewidth=1.5, label="Original ($r = 8$)")
+    axs[0, 1].set_title("(b) Velocity Singular Values", fontweight="bold")
+    axs[0, 1].set_xlabel("Mode Index")
+    axs[0, 1].set_ylabel("Singular Value, $\\sigma_r$")
     axs[0, 1].set_xticks(range(2, 21, 2))
     axs[0, 1].grid(True, which="both", alpha=0.25)
-    axs[0, 1].legend(fontsize=9, frameon=True)
+    axs[0, 1].legend(frameon=True)
 
     # (c) Temperature uncaptured energy (1 - E_r)
-    axs[1, 0].semilogy(modes[:15], np.maximum(dT[:15], 1e-14), "o-", color="#C0392B", linewidth=1.8, markersize=5.5, label="Uncaptured energy $(1 - E_r)$")
-    axs[1, 0].axvline(8, color="#2C3E50", linestyle="--", linewidth=1.5, label="Selected $r_T = 8$ ($E_8 > 99.9999\\%$)")
-    axs[1, 0].axhline(0.01, color="#566573", linestyle="-.", linewidth=1.1, label="99.99% energy threshold")
-    axs[1, 0].set_title("(c) Temperature Energy Deficit by Retained Modes", fontsize=11.5, fontweight="bold")
-    axs[1, 0].set_xlabel("Number of Retained Modes ($r$)", fontsize=10)
-    axs[1, 0].set_ylabel("Uncaptured Energy (%)", fontsize=10)
+    axs[1, 0].semilogy(modes[:15], np.maximum(dT[:15], 1e-14), "o-", color="#C0392B", linewidth=1.8, markersize=5.0, label="Deficit ($1 - E_r$)")
+    axs[1, 0].axvline(8, color="#2C3E50", linestyle="--", linewidth=1.5, label="$r_T = 8$ ($E_8 > 99.9999\\%$)")
+    axs[1, 0].axhline(0.01, color="#566573", linestyle="-.", linewidth=1.1, label="99.99% threshold")
+    axs[1, 0].set_title("(c) Temperature Energy Deficit", fontweight="bold")
+    axs[1, 0].set_xlabel("Retained Modes, $r$")
+    axs[1, 0].set_ylabel("Uncaptured Energy (%)")
     axs[1, 0].set_xticks(range(1, 16, 2))
     axs[1, 0].grid(True, which="both", alpha=0.25)
-    axs[1, 0].legend(fontsize=9, frameon=True)
+    axs[1, 0].legend(frameon=True)
 
     # (d) Velocity uncaptured energy (1 - E_r)
-    axs[1, 1].semilogy(modes[:15], np.maximum(dU[:15], 1e-14), "o-", color="#1F618D", linewidth=1.8, markersize=5.5, label="Uncaptured energy $(1 - E_r)$")
-    axs[1, 1].axvline(rank_U_exact, color="#1F618D", linestyle="--", linewidth=1.5, label=f"Selected $r_U = {rank_U_exact}$ ($E_5 = 100.000\\%$)")
-    axs[1, 1].axhline(0.01, color="#566573", linestyle="-.", linewidth=1.1, label="99.99% energy threshold")
-    axs[1, 1].set_title("(d) Velocity Energy Deficit by Retained Modes", fontsize=11.5, fontweight="bold")
-    axs[1, 1].set_xlabel("Number of Retained Modes ($r$)", fontsize=10)
-    axs[1, 1].set_ylabel("Uncaptured Energy (%)", fontsize=10)
+    axs[1, 1].semilogy(modes[:15], np.maximum(dU[:15], 1e-14), "o-", color="#1F618D", linewidth=1.8, markersize=5.0, label="Deficit ($1 - E_r$)")
+    axs[1, 1].axvline(rank_U_exact, color="#1F618D", linestyle="--", linewidth=1.5, label=f"$r_U = {rank_U_exact}$ ($E_5 = 100\\%$)")
+    axs[1, 1].axhline(0.01, color="#566573", linestyle="-.", linewidth=1.1, label="99.99% threshold")
+    axs[1, 1].set_title("(d) Velocity Energy Deficit", fontweight="bold")
+    axs[1, 1].set_xlabel("Retained Modes, $r$")
+    axs[1, 1].set_ylabel("Uncaptured Energy (%)")
     axs[1, 1].set_xticks(range(1, 16, 2))
     axs[1, 1].grid(True, which="both", alpha=0.25)
-    axs[1, 1].legend(fontsize=9, frameon=True)
+    axs[1, 1].legend(frameon=True)
 
-    fig.suptitle("POD Singular-Value Spectra and Retained Energy (42 Training Snapshots)", fontsize=13, fontweight="bold", y=0.995)
-    plt.tight_layout(rect=[0, 0, 1, 0.97])
+    fig.suptitle("POD Singular-Value Spectra and Retained Energy", fontweight="bold", y=0.995)
+    plt.tight_layout(rect=[0, 0, 1, 0.965])
     plt.savefig(os.path.join(out_dir, "fig1_svd_spectrum_energy.png"), dpi=300)
     plt.close(fig)
 
@@ -522,34 +535,34 @@ def analyze_rbf_scaling_and_epsilon(params_train, S_T, S_U, tests, out_dir):
     df_tests = pd.DataFrame(test_detail_rows)
     df_tests.to_csv(os.path.join(out_dir, "test_cases_rom_validation.csv"), index=False)
 
-    # Plot Fig 2: Clean RBF shape-parameter sensitivity
-    fig, axs = plt.subplots(1, 2, figsize=(12.6, 5.0), dpi=300)
+    # Plot Fig 2: Clean RBF shape-parameter sensitivity (Times New Roman, compact)
+    fig, axs = plt.subplots(1, 2, figsize=(11.6, 4.7), dpi=300)
 
-    axs[0].plot(df_sweep["epsilon_scipy"], df_sweep["loocv_T_rmse_C"], "o-", color="#C0392B", linewidth=1.8, label="Cross-validation (LOOCV)")
-    axs[0].plot(df_sweep["epsilon_scipy"], df_sweep["mean_test_T_rmse_C"], "s--", color="#E67E22", linewidth=1.8, label="Independent CFD tests (Test 1–4)")
-    axs[0].axvline(best_eps, color="#2C3E50", linestyle=":", linewidth=1.6, label=f"Selected ($\\varepsilon_{{\\mathrm{{scipy}}}}={best_eps:.2f}$, $\\epsilon={1/best_eps:.2f}$)")
-    axs[0].axhline(row_orig["loocv_T_rmse_C"], color="#7F8C8D", linestyle="-.", linewidth=1.2, label="Original unscaled model (LOOCV)")
+    axs[0].plot(df_sweep["epsilon_scipy"], df_sweep["loocv_T_rmse_C"], "o-", color="#C0392B", linewidth=1.8, label="LOOCV")
+    axs[0].plot(df_sweep["epsilon_scipy"], df_sweep["mean_test_T_rmse_C"], "s--", color="#E67E22", linewidth=1.8, label="Tests 1–4 mean")
+    axs[0].axvline(best_eps, color="#2C3E50", linestyle=":", linewidth=1.6, label=f"Selected ($\\varepsilon_{{\\mathrm{{scipy}}}}={best_eps:.2f}$)")
+    axs[0].axhline(row_orig["loocv_T_rmse_C"], color="#7F8C8D", linestyle="-.", linewidth=1.2, label="Unscaled LOOCV")
     axs[0].set_xscale("log")
-    axs[0].set_title("(a) Temperature Interpolation Error", fontsize=11.5, fontweight="bold")
-    axs[0].set_xlabel("SciPy RBF Shape Parameter $\\varepsilon_{\\mathrm{scipy}}$ on $[0, 1]^2$ ($\\epsilon = 1/\\varepsilon_{\\mathrm{scipy}}$)", fontsize=10)
-    axs[0].set_ylabel("Temperature RMSE (°C)", fontsize=10)
+    axs[0].set_title("(a) Temperature Error", fontweight="bold")
+    axs[0].set_xlabel("RBF Shape Parameter, $\\varepsilon_{\\mathrm{scipy}}$")
+    axs[0].set_ylabel("Temperature RMSE (°C)")
     axs[0].grid(True, which="both", alpha=0.25)
-    axs[0].legend(fontsize=8.5, frameon=True)
+    axs[0].legend(frameon=True)
 
-    axs[1].plot(df_sweep["epsilon_scipy"], df_sweep["loocv_V_rel_l2_pct"], "o-", color="#1F618D", linewidth=1.8, label="Cross-validation (LOOCV)")
-    axs[1].plot(df_sweep["epsilon_scipy"], df_sweep["mean_test_V_rel_l2_pct"], "s--", color="#27AE60", linewidth=1.8, label="Mean of CFD tests (Test 1–4)")
-    axs[1].plot(df_sweep["epsilon_scipy"], df_sweep["test1_0p5_V_rel_l2_pct"], "^:", color="#8E44AD", linewidth=1.8, label="Low-flow case (Test 1, $Q = 0.5$ L/min)")
-    axs[1].axvline(best_eps, color="#2C3E50", linestyle=":", linewidth=1.6, label=f"Selected ($\\varepsilon_{{\\mathrm{{scipy}}}}={best_eps:.2f}$, $\\epsilon={1/best_eps:.2f}$)")
-    axs[1].axhline(row_orig["loocv_V_rel_l2_pct"], color="#7F8C8D", linestyle="-.", linewidth=1.2, label="Original unscaled model (LOOCV)")
+    axs[1].plot(df_sweep["epsilon_scipy"], df_sweep["loocv_V_rel_l2_pct"], "o-", color="#1F618D", linewidth=1.8, label="LOOCV")
+    axs[1].plot(df_sweep["epsilon_scipy"], df_sweep["mean_test_V_rel_l2_pct"], "s--", color="#27AE60", linewidth=1.8, label="Tests 1–4 mean")
+    axs[1].plot(df_sweep["epsilon_scipy"], df_sweep["test1_0p5_V_rel_l2_pct"], "^:", color="#8E44AD", linewidth=1.8, label="Test 1 (0.5 L/min)")
+    axs[1].axvline(best_eps, color="#2C3E50", linestyle=":", linewidth=1.6, label=f"Selected ($\\varepsilon_{{\\mathrm{{scipy}}}}={best_eps:.2f}$)")
+    axs[1].axhline(row_orig["loocv_V_rel_l2_pct"], color="#7F8C8D", linestyle="-.", linewidth=1.2, label="Unscaled LOOCV")
     axs[1].set_xscale("log")
-    axs[1].set_title("(b) Velocity Interpolation Error", fontsize=11.5, fontweight="bold")
-    axs[1].set_xlabel("SciPy RBF Shape Parameter $\\varepsilon_{\\mathrm{scipy}}$ on $[0, 1]^2$ ($\\epsilon = 1/\\varepsilon_{\\mathrm{scipy}}$)", fontsize=10)
-    axs[1].set_ylabel("Global Relative $L_2$ Velocity Error (%)", fontsize=10)
+    axs[1].set_title("(b) Velocity Error", fontweight="bold")
+    axs[1].set_xlabel("RBF Shape Parameter, $\\varepsilon_{\\mathrm{scipy}}$")
+    axs[1].set_ylabel("Rel. $L_2$ Velocity Error (%)")
     axs[1].grid(True, which="both", alpha=0.25)
-    axs[1].legend(fontsize=8.5, frameon=True)
+    axs[1].legend(frameon=True)
 
-    fig.suptitle("Sensitivity to Parameter Scaling and Multiquadric RBF Shape Parameter", fontsize=13, fontweight="bold", y=0.995)
-    plt.tight_layout(rect=[0, 0, 1, 0.95])
+    fig.suptitle("RBF Shape-Parameter and Scaling Sensitivity", fontweight="bold", y=0.995)
+    plt.tight_layout(rect=[0, 0, 1, 0.94])
     plt.savefig(os.path.join(out_dir, "fig2_rbf_scaling_epsilon.png"), dpi=300)
     plt.close(fig)
 
@@ -897,20 +910,20 @@ def audit_do_grid_and_extrapolation(do_data, S_T, S_U, coords, out_dir):
     p2_xyz = coords[i_p2]
 
     # Plot Fig 3: Clean DOexp.csv calibration grid, high-velocity extrapolation, and seam drop
-    fig, axs = plt.subplots(1, 3, figsize=(16.0, 5.1), dpi=300)
+    fig, axs = plt.subplots(1, 3, figsize=(15.0, 4.8), dpi=300)
 
     # (a) Calibration grid Point 1 vs Point 2
     for i_t, col in [(0, "#1F618D"), (3, "#27AE60"), (6, "#C0392B")]:
         T = t_vals[i_t]
-        axs[0].plot(do_data["p1_v"], do_p1[i_t], "o-", color=col, linewidth=1.6, markersize=5, label=f"Point 1 ({T:.0f} °C)")
-        axs[0].plot(do_data["p2_v"][1:], do_p2[i_t, 1:], "s--", color=col, linewidth=1.6, markersize=5, alpha=0.85, label=f"Point 2 ({T:.0f} °C)")
+        axs[0].plot(do_data["p1_v"], do_p1[i_t], "o-", color=col, linewidth=1.6, markersize=5, label=f"P1 ({T:.0f} °C)")
+        axs[0].plot(do_data["p2_v"][1:], do_p2[i_t, 1:], "s--", color=col, linewidth=1.6, markersize=5, alpha=0.85, label=f"P2 ({T:.0f} °C)")
     axs[0].axvspan(do_data["p1_v"][-1], do_data["p2_v"][1], color="#F9E79F", alpha=0.55, label="Unsampled gap")
-    axs[0].set_title("(a) Experimental DO Calibration Grid", fontsize=11.5, fontweight="bold")
-    axs[0].set_xlabel("Local Flow Speed (m/s)", fontsize=10)
-    axs[0].set_ylabel("Measured DO (mg/L)", fontsize=10)
+    axs[0].set_title("(a) DO Calibration Grid", fontweight="bold")
+    axs[0].set_xlabel("Local Speed (m/s)")
+    axs[0].set_ylabel("Measured DO (mg/L)")
     axs[0].set_xlim(-0.005, 0.23)
     axs[0].grid(True, alpha=0.25)
-    axs[0].legend(fontsize=7.8, ncol=2, frameon=True, loc="lower right")
+    axs[0].legend(fontsize=8.0, ncol=2, frameon=True, loc="lower right")
 
     # (b) Extrapolation behavior at T = 27 C
     i_27 = 3
@@ -920,47 +933,36 @@ def audit_do_grid_and_extrapolation(do_data, S_T, S_U, coords, out_dir):
     do_m2_q5 = m2.predict(np.full_like(v_fine, 27.0), v_fine, Q_in=5.0)
     do_m2_q1 = m2.predict(np.full_like(v_fine, 27.0), v_fine, Q_in=1.0)
 
-    axs[1].plot(v_fine, do_m0_clip_curve, "--", color="#C0392B", linewidth=2.0, label="Original cubic (unbounded)")
-    axs[1].plot(v_fine, do_m1_curve, "-", color="#1F618D", linewidth=2.0, label="Bounded PCHIP (recommended)")
-    axs[1].plot(v_fine, do_m2_q5, "-", color="#27AE60", linewidth=1.8, label="Supply-aware, Q = 5 L/min")
-    axs[1].plot(v_fine, do_m2_q1, ":", color="#196F3D", linewidth=1.8, label="Supply-aware, Q = 1 L/min")
-    axs[1].axvline(V_max_cal, color="#2C3E50", linestyle="-.", linewidth=1.2, label=f"Calibration limit ({V_max_cal:.3f} m/s)")
-    axs[1].scatter(v_vals, z_data[i_27], color="black", s=24, zorder=5, label="Measured grid points (27 °C)")
-    axs[1].set_title("(b) High-Speed Extrapolation at 27 °C", fontsize=11.5, fontweight="bold")
-    axs[1].set_xlabel("Local Flow Speed (m/s)", fontsize=10)
-    axs[1].set_ylabel("Predicted DO (mg/L)", fontsize=10)
+    axs[1].plot(v_fine, do_m0_clip_curve, "--", color="#C0392B", linewidth=2.0, label="Cubic (unbounded)")
+    axs[1].plot(v_fine, do_m1_curve, "-", color="#1F618D", linewidth=2.0, label="Bounded PCHIP")
+    axs[1].plot(v_fine, do_m2_q5, "-", color="#27AE60", linewidth=1.8, label="Supply-aware (5 L/min)")
+    axs[1].plot(v_fine, do_m2_q1, ":", color="#196F3D", linewidth=1.8, label="Supply-aware (1 L/min)")
+    axs[1].axvline(V_max_cal, color="#2C3E50", linestyle="-.", linewidth=1.2, label=f"Cal. limit ({V_max_cal:.3f} m/s)")
+    axs[1].scatter(v_vals, z_data[i_27], color="black", s=24, zorder=5, label="Grid data (27 °C)")
+    axs[1].set_title("(b) High-Speed Extrapolation (27 °C)", fontweight="bold")
+    axs[1].set_xlabel("Local Speed (m/s)")
+    axs[1].set_ylabel("Predicted DO (mg/L)")
     axs[1].set_ylim(-0.3, 8.2)
     axs[1].grid(True, alpha=0.25)
-    axs[1].legend(fontsize=8.0, frameon=True, loc="lower left")
+    axs[1].legend(fontsize=8.2, frameon=True, loc="lower left")
 
     # (c) Flow-rate seam drop vs fixed-flow gain
     axs[2].bar(t_vals - 0.18, df_seam["Delta_DO_seam_mgL"], width=0.34, color="#C0392B", edgecolor="black", linewidth=0.5,
-               label="Seam drop: Point 2 (1 L/min) − Point 1 (5 L/min)")
+               label="Seam: P2(1) − P1(5)")
     axs[2].bar(t_vals + 0.18, df_seam["FixedQ_min_gain_P2_minus_P1"], width=0.34, color="#27AE60", edgecolor="black", linewidth=0.5,
-               label="Min gain at fixed flow: Point 2 − Point 1")
+               label="Min fixed-$Q$ gain (P2 − P1)")
     axs[2].axhline(0.0, color="black", linewidth=1.0)
-    axs[2].set_title("(c) Flow-Rate Effect vs. Seam Drop", fontsize=11.5, fontweight="bold")
-    axs[2].set_xlabel("Temperature (°C)", fontsize=10)
-    axs[2].set_ylabel("DO Difference (mg/L)", fontsize=10)
+    axs[2].set_title("(c) Seam Drop vs. Fixed-Flow Gain", fontweight="bold")
+    axs[2].set_xlabel("Temperature (°C)")
+    axs[2].set_ylabel("DO Difference (mg/L)")
+    axs[2].set_ylim(-0.18, 0.58)
     axs[2].grid(True, axis="y", alpha=0.25)
-    axs[2].legend(fontsize=8.0, frameon=True, loc="upper left")
+    axs[2].legend(fontsize=8.2, frameon=True, loc="upper left")
 
-    fig.suptitle("DO Interpolation Grid Structure, Extrapolation Audit, and Flow-Supply Effect", fontsize=13, fontweight="bold", y=0.995)
-    plt.tight_layout(rect=[0, 0, 1, 0.95])
+    fig.suptitle("DO Calibration Grid, Extrapolation, and Flow-Supply Effect", fontweight="bold", y=0.98)
+    plt.tight_layout(rect=[0, 0, 1, 0.94])
     plt.savefig(os.path.join(out_dir, "fig3_do_grid_and_extrapolation.png"), dpi=300)
     plt.close(fig)
-
-    # Save validation template CSV for the user's 20+ independent experimental DO points
-    template = pd.DataFrame({
-        "Point ID": [1, 2],
-        "Q (L/min)": [2.5, 4.0],
-        "T (°C)": [26.0, 28.0],
-        "X (m)": [0.15, 0.30],
-        "Y (m)": [0.08, 0.05],
-        "Z (m)": [-0.05, -0.02],
-        "Exp DO": [6.35, 6.45],
-    })
-    template.to_csv(os.path.join(out_dir, "validation_template.csv"), index=False)
 
     return {
         "inferred_point1_xyz_m": [round(float(x), 4) for x in p1_xyz],
@@ -1250,65 +1252,65 @@ def evaluate_external_validation(val_path, rom_model, do_data, coords, p1_xyz, p
         ),
     }
 
-    # --- 6. Publication Figure 4: Clean Validation & Spatial Transfer ---
-    fig, axs = plt.subplots(2, 2, figsize=(13.6, 9.6), dpi=300)
+    # --- 6. Publication Figure 4: Clean Validation & Spatial Transfer (Times New Roman, compact) ---
+    fig, axs = plt.subplots(2, 2, figsize=(12.6, 9.0), dpi=300)
 
     # (a) Model comparison bar chart with 95% bootstrap CI and BLE-9100 accuracy line
     df_plot = df_sum.iloc[:5]
     x_pos = np.arange(len(df_plot))
-    short_labels = ["Original Cubic\n(CFD)", "Bounded PCHIP\n(CFD)", "Supply-Aware\n(CFD)", "Flow–Temp\n(No CFD)", "Temp-Only\n(No CFD)"]
+    short_labels = ["Orig. Cubic\n(CFD)", "PCHIP\n(CFD)", "Supply-Aware\n(CFD)", "Flow–Temp\n(No CFD)", "Temp-Only\n(No CFD)"]
     yerr_lo = df_plot["MAE_mgL"] - df_plot["MAE_95CI_lo"]
     yerr_hi = df_plot["MAE_95CI_hi"] - df_plot["MAE_mgL"]
     bar_colors = ["#7F8C8D", "#1F618D", "#27AE60", "#E67E22", "#C0392B"]
     axs[0, 0].bar(x_pos, df_plot["MAE_mgL"], yerr=[yerr_lo, yerr_hi], capsize=4,
                   color=bar_colors, edgecolor="black", alpha=0.9, label="MAE (95% CI)")
-    axs[0, 0].scatter(x_pos, df_plot["RMSE_mgL"], color="black", marker="D", s=45, zorder=5, label="RMSE")
-    axs[0, 0].axhline(ble9100_acc, color="#8E44AD", linestyle="--", linewidth=1.4, label="BLE-9100 accuracy (±0.45 mg/L)")
+    axs[0, 0].scatter(x_pos, df_plot["RMSE_mgL"], color="black", marker="D", s=42, zorder=5, label="RMSE")
+    axs[0, 0].axhline(ble9100_acc, color="#8E44AD", linestyle="--", linewidth=1.4, label="Meter spec (±0.45)")
     axs[0, 0].set_xticks(x_pos)
-    axs[0, 0].set_xticklabels(short_labels, fontsize=8.8)
-    axs[0, 0].set_title("(a) Overall Accuracy: CFD Models vs. Baselines (n = 20)", fontsize=11.5, fontweight="bold")
-    axs[0, 0].set_ylabel("DO Prediction Error (mg/L)", fontsize=10)
+    axs[0, 0].set_xticklabels(short_labels, fontsize=9.0)
+    axs[0, 0].set_title("(a) Model Error Comparison ($n = 20$)", fontweight="bold")
+    axs[0, 0].set_ylabel("DO Error (mg/L)")
     axs[0, 0].set_ylim(0, 0.52)
     axs[0, 0].grid(True, axis="y", alpha=0.25)
-    axs[0, 0].legend(fontsize=8.8, frameon=True, loc="upper left")
+    axs[0, 0].legend(frameon=True, loc="upper left")
 
     # (b) Parity plot (Bounded PCHIP vs Measured DO, colored by Location)
     loc_colors = {"Loc 1": "#2980B9", "Loc 2": "#C0392B", "Loc 3": "#27AE60", "Loc 4": "#8E44AD"}
     loc_markers = {"Loc 1": "o", "Loc 2": "s", "Loc 3": "^", "Loc 4": "D"}
     lims = [5.4, 7.2]
     axs[0, 1].fill_between(lims, [l - ble9100_acc for l in lims], [l + ble9100_acc for l in lims],
-                           color="#EBDEF0", alpha=0.55, label="Meter accuracy (±0.45 mg/L)")
-    axs[0, 1].plot(lims, lims, "k--", linewidth=1.2, label="Ideal 1:1 line")
+                           color="#EBDEF0", alpha=0.55, label="±0.45 mg/L band")
+    axs[0, 1].plot(lims, lims, "k--", linewidth=1.2, label="1:1 line")
     for loc_id, grp in df_pred.groupby("Location_ID", sort=True):
         axs[0, 1].errorbar(
             grp["Exp_DO_mgL"], grp[f"pred_{m1_primary.name}"],
             yerr=grp["MC_95PI_halfwidth_mgL"],
             fmt=loc_markers.get(loc_id, "o"),
             color=loc_colors.get(loc_id, "black"),
-            capsize=3, markersize=6.5, label=f"{loc_id} (mean speed {grp['V_local_ms'].mean():.3f} m/s)"
+            capsize=3, markersize=6.0, label=f"{loc_id} ({grp['V_local_ms'].mean():.3f} m/s)"
         )
-    axs[0, 1].set_title("(b) Predicted vs. Measured DO (Bounded PCHIP)", fontsize=11.5, fontweight="bold")
-    axs[0, 1].set_xlabel("Measured DO (mg/L)", fontsize=10)
-    axs[0, 1].set_ylabel("Predicted DO (mg/L) ± 95% Uncertainty", fontsize=10)
+    axs[0, 1].set_title("(b) Predicted vs. Measured DO", fontweight="bold")
+    axs[0, 1].set_xlabel("Measured DO (mg/L)")
+    axs[0, 1].set_ylabel("Predicted DO (mg/L)")
     axs[0, 1].set_xlim(lims)
     axs[0, 1].set_ylim(lims)
     axs[0, 1].grid(True, alpha=0.25)
-    axs[0, 1].legend(fontsize=8.3, frameon=True, loc="upper left")
+    axs[0, 1].legend(fontsize=8.4, frameon=True, loc="upper left")
 
     # (c) Per-location MAE comparison
     locs = df_loc["Location_ID"].tolist()
     lx = np.arange(len(locs))
     w = 0.20
-    axs[1, 0].bar(lx - 1.5 * w, df_loc["M1_MAE_mgL"], width=w, color="#1F618D", edgecolor="black", linewidth=0.5, label="Bounded PCHIP (CFD)")
-    axs[1, 0].bar(lx - 0.5 * w, df_loc["M2_MAE_mgL"], width=w, color="#27AE60", edgecolor="black", linewidth=0.5, label="Supply-Aware (CFD)")
-    axs[1, 0].bar(lx + 0.5 * w, df_loc["M3_MAE_mgL"], width=w, color="#E67E22", edgecolor="black", linewidth=0.5, label="Flow–Temp (No CFD)")
-    axs[1, 0].bar(lx + 1.5 * w, df_loc["M4_MAE_mgL"], width=w, color="#C0392B", edgecolor="black", linewidth=0.5, label="Temp-Only (No CFD)")
+    axs[1, 0].bar(lx - 1.5 * w, df_loc["M1_MAE_mgL"], width=w, color="#1F618D", edgecolor="black", linewidth=0.5, label="PCHIP (CFD)")
+    axs[1, 0].bar(lx - 0.5 * w, df_loc["M2_MAE_mgL"], width=w, color="#27AE60", edgecolor="black", linewidth=0.5, label="Supply-Aware")
+    axs[1, 0].bar(lx + 0.5 * w, df_loc["M3_MAE_mgL"], width=w, color="#E67E22", edgecolor="black", linewidth=0.5, label="Flow–Temp")
+    axs[1, 0].bar(lx + 1.5 * w, df_loc["M4_MAE_mgL"], width=w, color="#C0392B", edgecolor="black", linewidth=0.5, label="Temp-Only")
     axs[1, 0].set_xticks(lx)
-    axs[1, 0].set_xticklabels([f"{r['Location_ID']}\n({r['V_local_mean_ms']:.3f} m/s)" for _, r in df_loc.iterrows()], fontsize=8.8)
-    axs[1, 0].set_title("(c) Spatial Transfer Error Across 4 Tank Locations", fontsize=11.5, fontweight="bold")
-    axs[1, 0].set_ylabel("Mean Absolute Error (mg/L)", fontsize=10)
+    axs[1, 0].set_xticklabels([f"{r['Location_ID']}\n({r['V_local_mean_ms']:.3f} m/s)" for _, r in df_loc.iterrows()], fontsize=9.0)
+    axs[1, 0].set_title("(c) Error by Tank Location", fontweight="bold")
+    axs[1, 0].set_ylabel("MAE (mg/L)")
     axs[1, 0].grid(True, axis="y", alpha=0.25)
-    axs[1, 0].legend(fontsize=8.5, frameon=True)
+    axs[1, 0].legend(frameon=True)
 
     # (d) Signed residuals vs. local flow speed
     for loc_id, grp in df_pred.groupby("Location_ID", sort=True):
@@ -1316,34 +1318,35 @@ def evaluate_external_validation(val_path, rom_model, do_data, coords, p1_xyz, p
             grp["V_local_ms"], grp[f"resid_{m1_primary.name}"],
             color=loc_colors.get(loc_id, "black"),
             marker=loc_markers.get(loc_id, "o"),
-            s=65, edgecolor="black", linewidth=0.5, label=loc_id
+            s=62, edgecolor="black", linewidth=0.5, label=loc_id
         )
     m1_row = df_sum.loc[df_sum["model"] == m1_primary.name].iloc[0]
     axs[1, 1].axhline(0.0, color="black", linewidth=1.0)
     axs[1, 1].axhline(m1_row["Bias_mgL"], color="#1F618D", linestyle="--", linewidth=1.3,
-                      label=f"Mean bias ({m1_row['Bias_mgL']:+.2f} mg/L)")
+                      label=f"Bias ({m1_row['Bias_mgL']:+.2f})")
     axs[1, 1].axhline(m1_row["BlandAltman_LoA_lo"], color="#7F8C8D", linestyle=":", linewidth=1.3,
-                      label=f"95% limits [{m1_row['BlandAltman_LoA_lo']:+.2f}, {m1_row['BlandAltman_LoA_hi']:+.2f}]")
+                      label=f"95% LoA [{m1_row['BlandAltman_LoA_lo']:+.2f}, {m1_row['BlandAltman_LoA_hi']:+.2f}]")
     axs[1, 1].axhline(m1_row["BlandAltman_LoA_hi"], color="#7F8C8D", linestyle=":", linewidth=1.3)
-    axs[1, 1].set_title("(d) Signed Residuals vs. Local Flow Speed", fontsize=11.5, fontweight="bold")
-    axs[1, 1].set_xlabel("Predicted Local Flow Speed (m/s)", fontsize=10)
-    axs[1, 1].set_ylabel("Prediction Residual (Pred − Meas, mg/L)", fontsize=10)
+    axs[1, 1].set_title("(d) Residuals vs. Local Speed", fontweight="bold")
+    axs[1, 1].set_xlabel("Local Speed (m/s)")
+    axs[1, 1].set_ylabel("Residual (Pred − Meas, mg/L)")
+    axs[1, 1].set_ylim(-0.47, 0.30)
     axs[1, 1].grid(True, alpha=0.25)
-    axs[1, 1].legend(fontsize=8.3, frameon=True, loc="lower left")
+    axs[1, 1].legend(fontsize=8.0, ncol=2, frameon=True, loc="upper right")
 
-    fig.suptitle("Independent Experimental DO Validation Across Four Tank Locations (n = 20)", fontsize=13.5, fontweight="bold", y=0.995)
-    plt.tight_layout(rect=[0, 0, 1, 0.965])
+    fig.suptitle("Experimental DO Validation Across Four Locations ($n = 20$)", fontweight="bold", y=0.985)
+    plt.tight_layout(rect=[0, 0, 1, 0.96])
     plt.savefig(os.path.join(out_dir, "fig4_external_do_validation.png"), dpi=300)
     plt.close(fig)
 
-    # --- 7. Publication Figure 5: Clean Uncertainty Budget ---
-    fig, axs = plt.subplots(1, 2, figsize=(12.6, 5.0), dpi=300)
+    # --- 7. Publication Figure 5: Clean Uncertainty Budget (Times New Roman, compact) ---
+    fig, axs = plt.subplots(1, 2, figsize=(11.6, 4.7), dpi=300)
     err_sources = [
-        "POD-RBF\nModel Error",
-        "Sensor Spec\n(±0.5 °C, ±2% Q)",
-        "Combined\nInput + ROM",
-        "Measured\nDO RMSE",
-        "DO Meter\nAccuracy",
+        "POD-RBF\nROM",
+        "Sensors\n(±0.5 °C, ±2%)",
+        "Combined\n(1$\\sigma$)",
+        "Measured\nRMSE",
+        "DO Meter\nSpec",
     ]
     err_vals = [
         float(df_pred["MC_SD_rom_mgL"].mean()),
@@ -1357,25 +1360,26 @@ def evaluate_external_validation(val_path, rom_model, do_data, coords, p1_xyz, p
     for idx_b, val in enumerate(err_vals):
         axs[0].text(idx_b, val + 0.012, f"{val:.3f}", ha="center", va="bottom", fontsize=9.5, fontweight="bold")
     axs[0].set_xticks(np.arange(len(err_sources)))
-    axs[0].set_xticklabels(err_sources, fontsize=8.8)
-    axs[0].set_title("(a) Contribution of Each Error Source", fontsize=11.5, fontweight="bold")
-    axs[0].set_ylabel("DO Uncertainty or Error (mg/L)", fontsize=10)
+    axs[0].set_xticklabels(err_sources, fontsize=9.0)
+    axs[0].set_title("(a) Error Source Breakdown", fontweight="bold")
+    axs[0].set_ylabel("DO Error / Uncertainty (mg/L)")
     axs[0].set_ylim(0, 0.54)
     axs[0].grid(True, axis="y", alpha=0.25)
 
     axs[1].bar(lx - 0.18, df_loc["MC_SD_combined_mean_mgL"], width=0.34, color="#F39C12", edgecolor="black", linewidth=0.7,
-               label="Propagated input + ROM uncertainty (1σ)")
+               label="Propagated (1$\\sigma$)")
     axs[1].bar(lx + 0.18, df_loc["M1_MAE_mgL"], width=0.34, color="#1F618D", edgecolor="black", linewidth=0.7,
-               label="Measured validation MAE")
+               label="Validation MAE")
     axs[1].set_xticks(lx)
     axs[1].set_xticklabels(locs, fontsize=9.5, fontweight="bold")
-    axs[1].set_title("(b) Propagated Uncertainty vs. Measured Error", fontsize=11.5, fontweight="bold")
-    axs[1].set_ylabel("DO Uncertainty or Error (mg/L)", fontsize=10)
+    axs[1].set_title("(b) Uncertainty vs. Validation MAE", fontweight="bold")
+    axs[1].set_xlabel("Tank Location")
+    axs[1].set_ylabel("DO Error / Uncertainty (mg/L)")
     axs[1].set_ylim(0, max(df_loc["M1_MAE_mgL"].max() * 1.25, 0.30))
     axs[1].grid(True, axis="y", alpha=0.25)
-    axs[1].legend(fontsize=8.8, frameon=True, loc="upper right")
+    axs[1].legend(frameon=True, loc="upper right")
 
-    fig.suptitle("Uncertainty Propagation Through the Digital Twin Pipeline", fontsize=13, fontweight="bold", y=0.995)
+    fig.suptitle("Pipeline Uncertainty Propagation", fontweight="bold", y=0.995)
     plt.tight_layout(rect=[0, 0, 1, 0.94])
     plt.savefig(os.path.join(out_dir, "fig5_uncertainty_propagation.png"), dpi=300)
     plt.close(fig)
@@ -1619,41 +1623,41 @@ def compare_pod_vs_simpler_methods(params_train, S_T, S_U, tests, rom_pod_rbf, o
     df_comp = pd.DataFrame(comp_rows)
     df_comp.to_csv(os.path.join(out_dir, "method_comparison_pod_vs_baselines.csv"), index=False)
 
-    fig, axs = plt.subplots(1, 3, figsize=(15.5, 5.0), dpi=300)
+    fig, axs = plt.subplots(1, 3, figsize=(14.4, 4.7), dpi=300)
     x = np.arange(len(df_comp))
-    short = ["POD-RBF\n(Scaled MQ)", "POD +\nBicubic", "POD +\nBilinear", "Full-Mesh\nBilinear", "Full-Mesh\nQuad. Reg."]
+    short = ["POD-RBF\n(MQ)", "POD\nBicubic", "POD\nBilinear", "Full-Mesh\nBilinear", "Full-Mesh\nQuad."]
     colors = ["#1F618D", "#27AE60", "#2980B9", "#E67E22", "#C0392B"]
 
-    axs[0].bar(x - 0.18, df_comp["test2_4_mean_V_RelL2_pct"], width=0.35, color="#1F618D", edgecolor="black", linewidth=0.6, label="Operating window (Test 2–4)")
-    axs[0].bar(x + 0.18, df_comp["test1_0p5_V_RelL2_pct"], width=0.35, color="#E67E22", edgecolor="black", linewidth=0.6, label="Low-flow case (Test 1, 0.5 L/min)")
+    axs[0].bar(x - 0.18, df_comp["test2_4_mean_V_RelL2_pct"], width=0.35, color="#1F618D", edgecolor="black", linewidth=0.6, label="Tests 2–4 (2–5 L/min)")
+    axs[0].bar(x + 0.18, df_comp["test1_0p5_V_RelL2_pct"], width=0.35, color="#E67E22", edgecolor="black", linewidth=0.6, label="Test 1 (0.5 L/min)")
     axs[0].set_xticks(x)
-    axs[0].set_xticklabels(short, fontsize=8.3)
-    axs[0].set_title("(a) Velocity Prediction Accuracy", fontsize=11.5, fontweight="bold")
-    axs[0].set_ylabel("Global Relative $L_2$ Velocity Error (%)", fontsize=10)
+    axs[0].set_xticklabels(short, fontsize=8.8)
+    axs[0].set_title("(a) Velocity Error", fontweight="bold")
+    axs[0].set_ylabel("Rel. $L_2$ Velocity Error (%)")
     axs[0].grid(True, axis="y", alpha=0.25)
-    axs[0].legend(fontsize=8.3, frameon=True)
+    axs[0].legend(frameon=True)
 
     axs[1].bar(x, df_comp["all4_mean_T_RMSE_C"], color=colors, edgecolor="black", linewidth=0.6)
     for i_b, val in enumerate(df_comp["all4_mean_T_RMSE_C"]):
-        axs[1].text(i_b, val + 0.003, f"{val:.3f}", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
+        axs[1].text(i_b, val + 0.003, f"{val:.3f}", ha="center", va="bottom", fontsize=9.0, fontweight="bold")
     axs[1].set_xticks(x)
-    axs[1].set_xticklabels(short, fontsize=8.3)
-    axs[1].set_title("(b) Temperature Prediction Accuracy", fontsize=11.5, fontweight="bold")
-    axs[1].set_ylabel("Mean Test 1–4 Temperature RMSE (°C)", fontsize=10)
+    axs[1].set_xticklabels(short, fontsize=8.8)
+    axs[1].set_title("(b) Temperature Error", fontweight="bold")
+    axs[1].set_ylabel("Mean RMSE (°C)")
     axs[1].set_ylim(0, df_comp["all4_mean_T_RMSE_C"].max() * 1.25)
     axs[1].grid(True, axis="y", alpha=0.25)
 
     axs[2].bar(x, df_comp["online_ram_MB"], color=colors, edgecolor="black", linewidth=0.6)
     for i_b, (ram, ms) in enumerate(zip(df_comp["online_ram_MB"], df_comp["mean_inference_ms"])):
-        axs[2].text(i_b, ram + 2.0, f"{ram:.1f} MB\n({ms:.1f} ms)", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+        axs[2].text(i_b, ram + 2.0, f"{ram:.1f} MB\n({ms:.1f} ms)", ha="center", va="bottom", fontsize=8.4, fontweight="bold")
     axs[2].set_xticks(x)
-    axs[2].set_xticklabels(short, fontsize=8.3)
-    axs[2].set_title("(c) Memory Footprint & Inference Speed", fontsize=11.5, fontweight="bold")
-    axs[2].set_ylabel("Online Model RAM Footprint (MB)", fontsize=10)
+    axs[2].set_xticklabels(short, fontsize=8.8)
+    axs[2].set_title("(c) Memory & Runtime", fontweight="bold")
+    axs[2].set_ylabel("Online RAM (MB)")
     axs[2].set_ylim(0, df_comp["online_ram_MB"].max() * 1.28)
     axs[2].grid(True, axis="y", alpha=0.25)
 
-    fig.suptitle("Comparison of POD-RBF Against Simpler Interpolation and Regression Methods", fontsize=13, fontweight="bold", y=0.995)
+    fig.suptitle("POD-RBF vs. Simpler Surrogate Methods", fontweight="bold", y=0.995)
     plt.tight_layout(rect=[0, 0, 1, 0.94])
     plt.savefig(os.path.join(out_dir, "fig6_surrogate_method_comparison.png"), dpi=300)
     plt.close(fig)
@@ -1725,9 +1729,13 @@ def benchmark_computational_timings(rom_model, do_data, coords, data_dir, out_di
         "do_M1_single_probe_query": stats_ms(t_do_probe),
         "end_to_end_online_compute_full_3d_field": stats_ms(t_e2e_full),
     }
-    pd.DataFrame([
-        {"stage": k, **v} for k, v in timings.items() if isinstance(v, dict)
-    ]).to_csv(os.path.join(out_dir, "computational_timing_benchmark.csv"), index=False)
+    timing_csv = os.path.join(out_dir, "computational_timing_benchmark.csv")
+    try:
+        pd.DataFrame([
+            {"stage": k, **v} for k, v in timings.items() if isinstance(v, dict)
+        ]).to_csv(timing_csv, index=False)
+    except PermissionError:
+        print(f"      Warning: could not overwrite {timing_csv} (file is open in another program).")
     return timings
 
 

@@ -1,0 +1,18 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# MS Office temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
